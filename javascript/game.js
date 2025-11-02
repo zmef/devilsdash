@@ -56,6 +56,21 @@ canvas.addEventListener('click', (e) => {
   }
 })
 
+document.addEventListener('keydown', (e) => {
+    if (e.keyCode === 32) { // spacebar
+        switch (states.currentState) {
+            case states.getReadyState:
+                states.currentState = states.gameState;
+                audio.play().then((r) => nothing(r));
+                break;
+            case states.gameState:
+                bird.flap();
+                break;
+        }
+    }
+});
+
+
 const bird = {
   animation: [
     { sX: 276, sY: 112 },
@@ -115,17 +130,7 @@ const bird = {
   },
 
   flap: function () {
-    if (states.currentState === 1) {
-      canvas.addEventListener('click', () => {
-        this.speed = -this.jump
-      })
-
-      document.addEventListener('keydown', (e) => {
-        if (e.keyCode === 32) {
-          this.speed = -this.jump
-        }
-      })
-    }
+    this.speed = -this.jump
   },
 
   speedReset: function () {
@@ -402,7 +407,6 @@ function draw() {
 function update() {
   draw()
   bird.update()
-  bird.flap()
   floorGround.update()
   pipes.update()
 }
