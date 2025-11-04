@@ -5,11 +5,11 @@ let frameCount = 0
 
 // load source image
 let source = new Image()
-source.src = '../img/source.png'
+source.src = './img/source.png'
 
 // load audios
 let audio = new Audio()
-audio.src = '../audio/soundtrack.mp3'
+audio.src = './audio/soundtrack.mp3'
 
 // game states
 const states = {

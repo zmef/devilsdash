@@ -1,15 +1,15 @@
 const CACHE_NAME = 'version-1'
 const urlsToCache = [
-  '/index.html',
-  '/javascript/game.js',
-  '/manifest.json',
-  'img/source.png',
-  'audio/soundtrack.mp3',
-  '/android-chrome-192x192.png',
-  '/android-chrome-512x512.png',
-  '/apple-touch-icon.png',
-  '/maskable.png',
-  '/favicon.ico',
+  './index.html',
+  './javascript/game.js',
+  './manifest.json',
+  './img/source.png',
+  './audio/soundtrack.mp3',
+  './android-chrome-192x192.png',
+  './android-chrome-512x512.png',
+  './apple-touch-icon.png',
+  './maskable.png',
+  './favicon.ico',
 ]
 
 const self = this
@@ -33,7 +33,7 @@ self.addEventListener('fetch', (event) => {
         return response
       } else {
         return fetch(event.request).catch(() => {
-          return caches.match('/index.html')
+          return caches.match('./index.html')
         })
       }
     })
